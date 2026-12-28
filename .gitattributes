@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cgi text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+.htaccess text eol=lf
+*.md text eol=lf
+LICENSE text eol=lf
+SHA256SUMS text eol=lf

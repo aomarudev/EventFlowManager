@@ -1,0 +1,19 @@
+# Apache 2.4. Do not accept plaintext requests, including participant JSON.
+Options -Indexes
+DirectoryIndex index.html
+<If "%{HTTPS} != 'on'">
+    Require all denied
+</If>
+<FilesMatch "(?i)(^\.|~$|\.(?:bak|old|orig|save|swp|db|sql|sqlite3?|log|zip|env|pem|key)(?:$|-))">
+    Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Content-Security-Policy "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'"
+    <FilesMatch "\.(html|cgi)$">
+        Header always set Cache-Control "private, no-store"
+    </FilesMatch>
+</IfModule>

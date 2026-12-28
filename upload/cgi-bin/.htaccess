@@ -1,0 +1,8 @@
+Options -Indexes +ExecCGI
+<Files "api.cgi">
+    SetHandler cgi-script
+    AcceptPathInfo Off
+</Files>
+<FilesMatch "^(?!api\.cgi$)">
+    Require all denied
+</FilesMatch>
